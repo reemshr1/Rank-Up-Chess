@@ -227,9 +227,13 @@ time.
   everywhere it's listed. Approving a request or editing a lesson has an
   optional **Place**.
 - **Club classes** show on the schedule and block lesson requests at those
-  times. Clicking one lets you change the time for just that date (e.g. 19:00
-  instead of 18:00; moving the start keeps the class length; "Back to the usual
-  time" undoes it), cancel just that date, or edit the class. They
+  times. Clicking one lets you change the date or time of just that meeting
+  (e.g. Wednesday instead of Tuesday this week, or 19:00 instead of 18:00;
+  moving the start keeps the class length; the other weeks stay as usual;
+  "Back to the usual date and time" undoes it), cancel just that date, or edit
+  the class. A moved class shows on its new date for the coach and the group's
+  students, can't be moved onto a date the class already meets, and a past
+  meeting's attendance moves with it. They
   are added and managed on the **Club classes** page.
 - Click a lesson to mark it done, cancel it, move it (including switching
   in person / online) or edit it. When the student or a parent has the app, **Move** has
@@ -249,7 +253,8 @@ and Assignments; coach only).
   Hebrew: this page, the schedule, the Students page and the student app.
   Below the list: this month's club hours and pay so far and for the whole
   month (also counted on the Payments page). Click a class name to show it.
-- **The class shown:** since/until, pay, next class, cancelled dates, the
+- **The class shown:** since/until, pay, next class (with **change date or
+  time**), changed dates (e.g. "26 Dec → Sun 27 Dec 16:00–17:30"), cancelled dates, the
   group's monthly workout challenge, and the students in the group (added
   from a student's profile, Club group).
 - **Attendance:** today's class (or the last one) with a button per student:
