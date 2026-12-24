@@ -222,6 +222,11 @@ time.
   place (**Also**), e.g. at the club and online: one green band shows both, and
   students choose which one when they ask; a booked lesson takes the time at both. The place is written
   under the time on the calendar (same green), and on the student's start times.
+  On the week view the green is drawn around the lessons, club classes and requests in it,
+  each part labelled with its own hours (e.g. "Free 17:15–19:00" after a lesson until 17:15);
+  parts of 30 minutes or less aren't drawn. Short lessons fit their box: 40–55 minutes on
+  two tight lines, 30 minutes or less on one line with the name and start time (the full
+  time shows on hover).
   Club class hours are left out of free time. An Online slot books an online
   lesson, any other place an in-person one, and the lesson keeps the place
   everywhere it's listed. Approving a request or editing a lesson has an

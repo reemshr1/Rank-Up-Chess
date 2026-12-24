@@ -477,8 +477,11 @@ dialog.wide{width:min(960px,calc(100vw - 24px))}
 .wk-day{position:relative;border-inline-start:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 47px,var(--line) 47px 48px);cursor:copy}
 .wk-day.today{background-color:color-mix(in srgb,var(--sq-light) 30%,transparent)}
 .ev{position:absolute;border:0;border-inline-start:3px solid var(--sq-dark);background:var(--sq-light);color:var(--ink);border-radius:5px;padding:3px 6px;text-align:start;font-family:inherit;font-size:.74rem;line-height:1.25;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:1px}
-.ev b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev span{color:var(--muted);white-space:nowrap}
+.ev b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.ev span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.compact{padding-block:2px;line-height:1.15;gap:0;justify-content:center}
+.ev.short{flex-direction:row;align-items:center;gap:6px;padding-block:0;font-size:.7rem}
+.ev.short b{flex:0 1 auto;min-width:0}.ev.short span{flex:none}
 .ev.st-done{background:var(--ok-bg);border-inline-start-color:var(--ok)}
 .ev.st-cancelled{opacity:.45;text-decoration:line-through}
 .ev.clash{box-shadow:inset 0 0 0 2px var(--flag);border-inline-start-color:var(--flag)}
@@ -8346,11 +8349,16 @@ function weekGrid(ws, items, n=7){
     evs.forEach(e=>{ if (e.a>=clEnd && cluster.length) flush(); cluster.push(e); clEnd = Math.max(clEnd, e.b); }); if (cluster.length) flush();
     const now = d===t ? (()=>{ const n = new Date(); const mm = n.getHours()*60+n.getMinutes(); return mm>=h0*60 && mm<=h1*60 ? '<div class="wk-now" style="top:'+((mm-h0*60)/60*HOUR_PX)+'px"></div>' : ""; })() : "";
     return '<div class="wk-day'+(d===t?" today":"")+'" data-date="'+d+'" data-h0="'+h0+'" style="height:'+(H*HOUR_PX)+'px" title="'+(STUDENT()?"Click an empty spot to request a lesson":"Click an empty spot to plan a session")+'">'+now+
-      freeBands(d).map(([a,b,pl,pls])=>'<div class="wk-free" style="top:'+((a-h0*60)/60*HOUR_PX)+'px;height:'+((b-a)/60*HOUR_PX)+'px"><span><b class="fw">'+(lang()==="he"?"פנוי":"Free")+' </b><bdi dir="ltr">'+fmtMin(a)+'–'+fmtMin(b)+'</bdi></span>'+(pls||[pl]).filter(Boolean).map(p=>'<span>'+esc(p)+'</span>').join("")+'</div>').join("")+
+      // free time around what is on that day (lessons, club classes, requests), each part with its own hours; parts of 30 minutes or less aren't drawn
+      freeBands(d).flatMap(([a,b,pl,pls])=>placed.filter(e=>!(e.i.kind==="session" && e.i.x.status==="cancelled") && !(e.i.kind==="req" && e.i.x.status==="declined"))
+        .reduce((win, e)=>win.flatMap(([p,q])=>e.b<=p || e.a>=q ? [[p,q]] : [[p,Math.min(q,e.a)],[Math.max(p,e.b),q]].filter(([u,v])=>v>u)), [[a,b]])
+        .filter(([p,q])=>q-p>30).map(([p,q])=>[p,q,pl,pls])).map(([a,b,pl,pls])=>'<div class="wk-free" style="top:'+((a-h0*60)/60*HOUR_PX)+'px;height:'+((b-a)/60*HOUR_PX)+'px"><span><b class="fw">'+(lang()==="he"?"פנוי":"Free")+' </b><bdi dir="ltr">'+fmtMin(a)+'–'+fmtMin(b)+'</bdi></span>'+(pls||[pl]).filter(Boolean).map(p=>'<span>'+esc(p)+'</span>').join("")+'</div>').join("")+
       takenBands(d).map(([a,b])=>'<div class="wk-taken" style="top:'+((a-h0*60)/60*HOUR_PX)+'px;height:'+((b-a)/60*HOUR_PX)+'px"><span>Taken '+fmtMin(a)+'–'+fmtMin(b)+'</span></div>').join("")+placed.map(e=>{
       const x = e.i.x, top = (e.a-h0*60)/60*HOUR_PX, ht = Math.max(22, (e.b-e.a)/60*HOUR_PX-2), cl = e.i.clash||[];
-      return '<button type="button" class="ev '+evCls(e.i)+(cl.length?" clash":"")+'" '+evAct(e.i)+' style="top:'+top+'px;height:'+ht+'px;inset-inline-start:calc('+(e.lane/e.n*100)+'% + 2px);width:calc('+(100/e.n)+'% - 4px)">'+
-        '<b>'+(cl.length?"⚠ ":"")+esc(evLabel(e.i))+'</b><span>'+esc(x.time)+'–'+fmtMin(e.b)+(x.format&&x.format!=="In person"?' · '+esc(x.format):'')+(x.place?' · '+esc(x.place):'')+(x.slotId?' ↻':'')+'</span></button>';
+      // short ones: 40–55 minutes on two tight lines; 30 minutes or less on one line, the name and the start time
+      const short = ht<32;
+      return '<button type="button" class="ev '+evCls(e.i)+(cl.length?" clash":"")+(short?" short":ht<44?" compact":"")+'" '+evAct(e.i)+(short?' title="'+esc(evLabel(e.i)+" "+x.time+"–"+fmtMin(e.b))+'"':'')+' style="top:'+top+'px;height:'+ht+'px;inset-inline-start:calc('+(e.lane/e.n*100)+'% + 2px);width:calc('+(100/e.n)+'% - 4px)">'+
+        '<b>'+(cl.length?"⚠ ":"")+esc(evLabel(e.i))+'</b><span>'+esc(x.time)+(short?'</span></button>':'–'+fmtMin(e.b)+(x.format&&x.format!=="In person"?' · '+esc(x.format):'')+(x.place?' · '+esc(x.place):'')+(x.slotId?' ↻':'')+'</span></button>');
     }).join("")+'</div>';
   }).join("");
   return '<div class="wk-wrap"><div class="wk'+(n<7?" wk-few":"")+'" style="--days:'+n+'"><div class="wk-row">'+head+'</div><div class="wk-row">'+allday+'</div><div class="wk-row wk-body">'+labels+cols+'</div></div></div>'+
