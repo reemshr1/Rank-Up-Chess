@@ -19,7 +19,7 @@ and that folder's `node_modules` added to NODE_PATH.
 ## What's covered
 
 The old suite (82 browser tests, the Postgres rule tests and the push-function harness) was lost when the session's
-temporary folder was wiped, and rebuilt here: 43 files, 859 checks, all passing together (`tests/run.sh`, about
+temporary folder was wiped, and rebuilt here: 45 files, 880 checks, all passing together (`tests/run.sh`, about
 23 minutes). The browser tests load the app over http (`serve.js`), as a real site.
 
 Files:
@@ -30,6 +30,8 @@ Files:
 - coach-practice — practice log, tactics stats, fitness goal, workouts, sleep, books by page range, book PDFs, book library (old: testfitness, testfit2, testfitmin, testcalis, testbookparts, testbookpdf, testbooklib)
 - coach-games — PGN import, games, tournaments (rounds, dates, expected/actual, rating change, assistance), model games, repertoire (old: testtour, testrounds, testassist, testgames2, testrep)
 - coach-payments — ledger, lesson payments, oldest first, charges, edit, reminder, show to student, Payments page, CSV (old: testpaylesson, testpayedit, testpayshare)
+- club-move — a club class meeting moved to another date: from the class page and the schedule, on the new date and not the old (coach and student), Changed dates, not onto a date it already meets, attendance moves with it, back to the usual, Hebrew
+- schedule-short — the week grid with a 45- and a 30-minute lesson: name and time fit their box (computer, phone, student), free time drawn around the lessons with its own hours, parts of 30 minutes or less not drawn
 - coach-schedule — week, tournament clash (handled, Undo, cleared by a move), move with confirmation, free time with a place and a second place, club classes (one date's time, back to usual, cancel a date), attendance (old: testweek, testclashok, testtwoplaces, testoffers, testclub, testclubstu, testattend)
 - coach-assignments — new assignment, PGN paste and upload (split), game notes, student opens and marks done, feedback and review, filters, library, whole group (old: testgroup, testlib parts)
 - coach-notices — {name} and [boy|girl], who gets it, 🔔 counts, Mark read, Read X of Y, edit (Edited), delete, 7-day expiry (old: testnotice, testnotice2)
