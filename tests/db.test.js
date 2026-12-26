@@ -158,6 +158,14 @@ const fresh = name => { run('drop database if exists ' + name + ';', 'postgres')
   const lcall = sql("select url || ' ' || body::text from net.calls order by id desc limit 1;").out;
   check(/\/functions\/v1\/lichess /.test(lcall) && JSON.parse(lcall.replace(/^\S+ /, '')).secret === crypto.createHash('sha256').update(lsecret).digest('hex'), 'it calls the lichess function with the secret’s hash');
   check(refused(as(ADMIN, 'select public.lichess_sync();')), 'and no account can call it');
+  // the nightly tournament calendar
+  r = sql(SQL('supabase/tournaments.sql')); const r3 = sql(SQL('supabase/tournaments.sql'));
+  check(!r.err && !r3.err && sql("select count(*) from cron.job where jobname = 'rank-up-tournaments' and schedule = '20 1 * * *';").out === '1' && sql('select count(*) from public.icf_calendar;').out === '1', 'tournaments.sql runs (twice, safely): one calendar row, the nightly job at 01:20' + (r.err || r3.err ? ': ' + (r.err || r3.err).split('\n').find(l => /ERROR/.test(l)) : ''));
+  const tcall = sql("select url || ' ' || body::text from net.calls order by id desc limit 1;").out;
+  check(/\/functions\/v1\/tournaments /.test(tcall) && JSON.parse(tcall.replace(/^\S+ /, '')).secret === crypto.createHash('sha256').update(lsecret).digest('hex'), 'it calls the tournaments function with the Lichess job’s secret hash, once right away');
+  sql("update public.icf_calendar set list = '[{\"id\":\"t1\"}]', updated_at = now();");
+  check(n(ADMIN, 'select * from public.icf_calendar') === 1 && (refused(as(null, 'select * from public.icf_calendar;')) || n(null, 'select * from public.icf_calendar') === 0), 'anyone signed in reads the calendar; signed out, no');
+  check(refused(as(ADMIN, "update public.icf_calendar set list = '[]';")) && refused(as(ADMIN, "insert into public.icf_calendar (one) values (true);")) && refused(as(ADMIN, 'select public.tournaments_sync();')), 'no account can change it or start the job');
   // ---- a database from before several coaches ----
   fresh('rankup_old');
   const OLD = id('9');

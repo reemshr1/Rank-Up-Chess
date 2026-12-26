@@ -123,7 +123,7 @@ kbd{font-family:var(--body);font-size:.75rem;border:1px solid var(--line);border
 .student-mode .btn.lang-btn{display:inline-flex}
 .student-mode .side-search,.student-mode .topbar a[href="#/search"]{display:none}
 /* a parent's board is view-only apart from lesson requests and changes */
-.parent-mode #view button[data-a]:not([data-a="addCoach"]):not([data-a="req"]):not([data-a="reqat"]):not([data-a="les"]):not([data-a="open"]):not([data-a="ans"]):not([data-a="offer"]):not([data-a="unreq"]):not([data-a="reqx"]):not([data-a="view"]):not([data-a="wk"]):not([data-a="more"]):not([data-a="all"]):not([data-a="src"]):not([data-a="gf"]):not([data-a="ptk"]):not([data-a="f"]):not([data-a="sf"]):not([data-a="rf"]):not([data-a="period"]):not([data-a="board"]):not([data-a="games"]):not([data-a="clearT"]):not([data-a="clearO"]):not([data-a="opg"]):not([data-a="clearRep"]):not([data-a="dl"]):not([data-a="pp"]):not([data-a="ps"]):not([data-a="seenAll"]):not([data-a="notes"]):not([data-a="pdf"]){display:none}
+.parent-mode #view button[data-a]:not([data-a="addCoach"]):not([data-a="req"]):not([data-a="reqat"]):not([data-a="les"]):not([data-a="open"]):not([data-a="ans"]):not([data-a="offer"]):not([data-a="unreq"]):not([data-a="reqx"]):not([data-a="view"]):not([data-a="wk"]):not([data-a="more"]):not([data-a="all"]):not([data-a="src"]):not([data-a="gf"]):not([data-a="ptk"]):not([data-a="tKind"]):not([data-a="tShowAll"]):not([data-a="f"]):not([data-a="sf"]):not([data-a="rf"]):not([data-a="period"]):not([data-a="board"]):not([data-a="games"]):not([data-a="clearT"]):not([data-a="clearO"]):not([data-a="opg"]):not([data-a="clearRep"]):not([data-a="dl"]):not([data-a="pp"]):not([data-a="ps"]):not([data-a="seenAll"]):not([data-a="notes"]):not([data-a="pdf"]){display:none}
 .parent-mode #view label:has(input[type=file]),.parent-mode #view label[for$="Import"],.parent-mode #view .dropzone{display:none} /* file pickers, inside the label or beside it (Import PGN) */
 .link-box{display:inline-block;direction:ltr;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:2px 8px;word-break:break-all;user-select:all}
 .code-box{font-family:var(--display);font-size:1.6rem;font-weight:700;letter-spacing:.18em;background:var(--paper);border:1px dashed var(--line);border-radius:var(--r-sm);padding:6px 14px;display:inline-block;direction:ltr}
@@ -2557,12 +2557,13 @@ const ICONS = {
   games:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/><path d="M4 8h4v4H4zM12 12h4v4h-4zM8 4h4v4H8zM16 8h4v4h-4zM8 16h4v4H8zM16 16h4v4h-4z" fill="currentColor" stroke="none" opacity=".35"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
   tree:'<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12c0-4 4-5 10-0"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M9.5 17h5"/></svg>',
   attend:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2.5v3M15 2.5v3M8 13l2.5 2.5L16 10"/></svg>',
   progress:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   pay:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>',
   settings:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
-const NAV = [["dashboard","Today",ICONS.dash],["students","Students",ICONS.students],["schedule","Schedule",ICONS.schedule],["club","Club classes",ICONS.attend],["assignments","Assignments",ICONS.assign],["payments","Payments",ICONS.pay],["settings","Settings",ICONS.settings]];
+const NAV = [["dashboard","Today",ICONS.dash],["students","Students",ICONS.students],["schedule","Schedule",ICONS.schedule],["club","Club classes",ICONS.attend],["tournaments","Tournaments",ICONS.trophy],["assignments","Assignments",ICONS.assign],["payments","Payments",ICONS.pay],["settings","Settings",ICONS.settings]];
 
 /* ---------- state ---------- */
 let state = { settings:{ coachName:"", currency:"₪", overdueDays:30, defaultRate:250, weekStart:0 }, students:[], assignments:[], games:[] };
@@ -2982,7 +2983,7 @@ function studentView(s){
     goals:s.goals, notes:s.notesShared ? s.notes : "", notesShared:!!s.notesShared, active:s.active, createdAt:s.createdAt,
     sessions:s.sessions.map(x=>({id:x.id, date:x.date, time:x.time, duration:x.duration, format:x.format, place:x.place||"", status:x.status, topics:x.topics, added:x.added, notes:isShared(x.shareNotes)?x.notes:"", slotId:x.slotId, slotDate:x.slotDate})),
     worklog:s.worklog, repertoire:s.repertoire, tournaments:s.tournaments.map(({assist, assistDays, assistFee, assistReason, ...x})=>x), books:s.books, ratings:s.ratings, training:s.training||[], requests:s.requests||[], offers:s.offers||[], checkins:s.checkins||[], notices:(s.notices||[]).filter(n=>(n.to||[]).includes("student") && liveNotice(n)), noticeReads:(s.noticeReads||[]), appSince:(s.portal && s.portal.linkedAt)||"", fitness:s.fitness||[], fitnessGoal:+s.fitnessGoal||0, fitGoals:s.fitGoals||[], fitnessMinGoal:+s.fitnessMinGoal||0, sleep:s.sleep||[],
-    coachName:state.settings.coachName||"", coachNameHe:state.settings.coachNameHe||"", weekStart:state.settings.weekStart||0, links:coachLinks().map(({id,name,url,note})=>({id,name,url,note})), usernames:s.usernames||{}, liGone:s.liGone||[], onlineStats:s.onlineStats||null, linkOrder:s.linkOrder||[],
+    coachName:state.settings.coachName||"", coachNameHe:state.settings.coachNameHe||"", weekStart:state.settings.weekStart||0, links:coachLinks().map(({id,name,url,note})=>({id,name,url,note})), tours:(T=>({own:T.own||[], adj:T.adj||{}, rec:Object.keys(T.rec||{}).filter(id=>T.rec[id].some(k=>k===s.id || (k.startsWith("g:") && (s.clubIds||[]).includes(k.slice(2)))))}))(state.settings.tours||{}), usernames:s.usernames||{}, liGone:s.liGone||[], onlineStats:s.onlineStats||null, linkOrder:s.linkOrder||[],
     noCoach:PLAYER, clubOnly:!!s.clubOnly, clubs:clubsOf(s).map(({rate, att, ...r})=>Object.assign(r, {challenge:groupChallenge(r, s)})),
     freeSet:freeRules().some(r=>r.kind!=="off"), free:openSlots(today(), addDays(today(),56), s.id).free, taken:[]})); // other students' bookings just leave a gap
 }
@@ -3410,7 +3411,8 @@ function makeStudentStore(db, account){
     const s = m.s, head = first.head, main = first.main;
     state.students = [s]; state.assignments = m.as; state.games = m.gs;
     const links = multi ? built.reduce((out, b)=>out.concat((b.main.links||[]).filter(x=>!out.some(y=>y.url===x.url))), []) : fam ? (fam.links||main.links||[]) : main.links||[];
-    Object.assign(state.settings, {noCoach:!!main.noCoach, links, club:multi ? built.reduce((o,b)=>o.concat(b.main.clubs||[]), []) : main.clubs||[], coachName:head.coachName||"", coachNameHe:head.coachNameHe||"", weekStart:head.weekStart||0, currency:(main.pay && main.pay.currency)||""});
+    const tours = built.reduce((o,b)=>{ const x = b.main.tours||{}; return {own:o.own.concat(x.own||[]), adj:Object.assign({}, x.adj||{}, o.adj), rec:o.rec.concat(x.rec||[])}; }, {own:[], adj:{}, rec:[]});
+    Object.assign(state.settings, {noCoach:!!main.noCoach, links, tours, club:multi ? built.reduce((o,b)=>o.concat(b.main.clubs||[]), []) : main.clubs||[], coachName:head.coachName||"", coachNameHe:head.coachNameHe||"", weekStart:head.weekStart||0, currency:(main.pay && main.pay.currency)||""});
     s._coaches = built.map(b=>({link:b.s._link, name:b.s._coach, nameHe:b.s._coachHe, share:L[b.s._link].me.share!==false})); // this board's coaches
     const all = boards().map(l=>{ const h = l.view.student || l.view.family || {}; return {link:l.id, name:h.coachName||"", nameHe:h.coachNameHe||"", share:l.me.share!==false}; });
     s._allCoaches = all; // every coach of the account (a parent's may be for different children)
@@ -4459,7 +4461,7 @@ function drawPage(){
   const r = route();
   if (STUDENT()) return renderStudent(v, r);
   if (!state.students.length && ["dashboard","students","schedule","payments","assignments"].includes(r.page)){ v.innerHTML = welcome(); bindWelcome(); return; }
-  const pages = {dashboard:pDashboard, students:pStudents, student:pStudent, schedule:pSchedule, payments:pPayments, club:pClub, settings:pSettings, assignments:pAssignments, assignment:pAssignment, search:pSearch};
+  const pages = {dashboard:pDashboard, students:pStudents, student:pStudent, schedule:pSchedule, payments:pPayments, club:pClub, tournaments:pTours, settings:pSettings, assignments:pAssignments, assignment:pAssignment, search:pSearch};
   (pages[r.page]||pDashboard)(v, r);
   hidePanels(v, r);
 }
@@ -4494,7 +4496,7 @@ function hidePanels(v, r){
 }
 
 /* ---------- the student's pages ---------- */
-const STUDENT_TABS = {work:"Practice", fitness:"Practice", books:"Practice", tournaments:"Games", games:"Games", studied:"Games", repertoire:"Games", assignments:"Tasks"};
+const STUDENT_TABS = {work:"Practice", fitness:"Practice", books:"Practice", tournaments:"Games", find:"Games", games:"Games", studied:"Games", repertoire:"Games", assignments:"Tasks"};
 function renderStudent(v, r){
   const s = state.students[0];
   if (!s){ v.innerHTML = linkPage(store.me()); bindLink(); return; }
@@ -4502,7 +4504,7 @@ function renderStudent(v, r){
   if (PARENT() && r.page==="student" && r.id!==s.id && state.family && state.family.children.some(k=>k.id===r.id)){ store.pickChild(r.id); return; }
   if (r.page==="student" && r.id===s.id && STUDENT_TABS[r.tab]){
     v.innerHTML = '<div class="page-head"><div><h1>'+esc(STUDENT_TABS[r.tab])+'</h1></div></div><div id="tab"></div>';
-    ({work:tWork, fitness:tFitness, studied:tStudied, tournaments:tTournaments, games:tGames, assignments:tAssignments, books:tBooks, repertoire:tRepertoire})[r.tab]($("#tab"), s);
+    ({work:tWork, fitness:tFitness, studied:tStudied, tournaments:tTournaments, find:tFind, games:tGames, assignments:tAssignments, books:tBooks, repertoire:tRepertoire})[r.tab]($("#tab"), s);
     return;
   }
   const ups = studentUpdates(s);
@@ -5755,15 +5757,15 @@ function editStudent(s){
 /* ---------- student detail ---------- */
 const TABS = [["overview","Overview"],["sessions","Lessons"],["work","Practice"],["tournaments","Games"],["assignments","Assignments"],["payments","Payments"]];
 // Related sections share one tab, with a row of sub-tabs: what the student does, and their games and preparation.
-const TAB_GROUPS = {work:["work","fitness","books"], tournaments:["tournaments","games","studied","repertoire"]};
+const TAB_GROUPS = {work:["work","fitness","books"], tournaments:["tournaments","find","games","studied","repertoire"]};
 const tabGroup = tab=>Object.keys(TAB_GROUPS).find(k=>TAB_GROUPS[k].includes(tab)) || tab;
 function groupNav(s, cur){
   const g = TAB_GROUPS[tabGroup(cur)]; if (!g) return "";
   const n = {games:studentGames(s.id).length, studied:studyGames(s.id).length};
   // the student's own games are "My games" for them, "Guy’s games" for the coach and parents
   const own = STUDENT() && !PARENT() ? "My games" : ((lang()==="he" && (s.nameHe||"").trim()) || firstName(s))+"’s games";
-  const lab = STUDENT() ? {work:"Daily practice", fitness:"Fitness", books:"Reading", tournaments:"Tournaments", games:own, studied:"Model games", repertoire:"Openings"}
-    : {work:"Daily work", fitness:"Fitness", books:"Books", tournaments:"Tournaments", games:own, studied:"Model games", repertoire:"Repertoire"};
+  const lab = STUDENT() ? {work:"Daily practice", fitness:"Fitness", books:"Reading", tournaments:"Tournaments", find:"Find tournaments", games:own, studied:"Model games", repertoire:"Openings"}
+    : {work:"Daily work", fitness:"Fitness", books:"Books", tournaments:"Tournaments", find:"Find tournaments", games:own, studied:"Model games", repertoire:"Repertoire"};
   return subNav(g.map(k=>[k, "#/student/"+s.id+"/"+k, lab[k]+(n[k]?" ("+n[k]+")":"")]), cur);
 }
 function pStudent(v, r){
@@ -5778,7 +5780,7 @@ function pStudent(v, r){
     '<nav class="tabs" aria-label="Student sections">'+TABS.filter(([k])=>!((s.self || !hasMoney(s)) && k==="payments")).map(([k,lab])=>'<a href="#/student/'+s.id+'/'+k+'"'+(tabGroup(r.tab)===k?' aria-current="page"':"")+'>'+lab+'</a>').join("")+'</nav><div id="tab"></div>';
   $("#stEdit").onclick = ()=>editStudent(s);
   if ($("#stView")) $("#stView").onclick = ()=>openPreview(s);
-  const T = {overview:tOverview, sessions:tSessions, work:tWork, fitness:tFitness, assignments:tAssignments, books:tBooks, games:tGames, studied:tStudied, repertoire:tRepertoire, tournaments:tTournaments, payments:tPayments};
+  const T = {overview:tOverview, sessions:tSessions, work:tWork, fitness:tFitness, assignments:tAssignments, books:tBooks, games:tGames, find:tFind, studied:tStudied, repertoire:tRepertoire, tournaments:tTournaments, payments:tPayments};
   (T[r.tab]||tOverview)($("#tab"), s);
 }
 function bindActions(root, handlers){
@@ -7304,6 +7306,179 @@ const tourSource = (s, format)=>TC_SOURCE[format] || mainSource(s);
 const ratingBefore = (s, src, date)=>sortBy(s.ratings.filter(r=>(r.source||mainSource(s))===src && r.date<=date),"date").pop();
 // Tournament assistance: a fee per tournament day (by default half the usual lesson fee).
 // A tournament plays either on consecutive days (start–end) or on separate dates, one round each (roundDates, e.g. weekly).
+/* ---------- tournaments to play: the Israel Chess Federation's calendar (read daily on Supabase into icf_calendar,
+   see supabase/functions/tournaments) and the coach's own (settings.tours.own), with the coach's limits and notes
+   (tours.adj[id] = {min, max, note, hide}) and recommendations (tours.rec[id] = [student ids, "g:<club group id>"]).
+   Students get their coach's part in their page (tours: own, adj, rec = the ids recommended to them). ---------- */
+let icf = {list:null, at:"", state:"", loading:false}; // state: "" not read yet, "ok", "none" (not set up), "error"
+try { const c = JSON.parse(localStorage.getItem("rankup-icf")||"null"); if (c && Array.isArray(c.list)) icf = {list:c.list, at:c.at||"", state:"ok", loading:false, cached:true}; } catch(e){}
+async function loadIcf(force){
+  if (icf.loading || !sb || (!force && icf.state && !icf.cached)) return; // once a visit
+  icf.loading = true;
+  try { const r = await sb.from("icf_calendar").select("list,updated_at").maybeSingle();
+    if (r.error) icf.state = /does not exist|42P01|PGRST205/.test((r.error.code||"")+" "+(r.error.message||"")) ? "none" : (icf.list ? "ok" : "error");
+    else if (!r.data || !r.data.updated_at) icf = {list:[], at:"", state:"none"};
+    else { icf = {list:Array.isArray(r.data.list) ? r.data.list : [], at:r.data.updated_at, state:"ok"}; try { localStorage.setItem("rankup-icf", JSON.stringify({list:icf.list, at:icf.at})); } catch(e){} }
+  } catch(e){ if (!icf.list) icf.state = "error"; }
+  icf.loading = false; icf.cached = false;
+  const r = route(); if ((r.page==="tournaments" || (r.page==="student" && r.tab==="find")) && !$("#modal").open) render();
+}
+const toursOf = ()=>STUDENT() ? (state.settings.tours||{}) : (state.settings.tours = state.settings.tours||{});
+const coachNm = ()=>(lang()==="he" && state.settings.coachNameHe) || state.settings.coachName || "your coach";
+const TOUR_KINDS = {classical:"Classical", rapid:"Rapid", blitz:"Blitz"};
+// every tournament ahead (or still on), ICF and the coach's own, with the coach's changes; newest data first
+function tourList(){
+  const T = toursOf(), adj = T.adj||{}, t = today();
+  const fromIcf = (icf.list||[]).map(e=>Object.assign({src:"icf"}, e));
+  const own = (T.own||[]).map(o=>Object.assign({src:"own", dates:o.end && o.end!==o.start ? [o.start, o.end] : [o.start], ranges:(+o.min||+o.max) ? [{min:+o.min||0, max:+o.max||9999}] : [], sections:[], club:o.place||""}, o));
+  return own.concat(fromIcf).filter(e=>(e.end||e.start)>=t).map(e=>{ const a = adj[e.id]; if (!a) return e;
+    return Object.assign({}, e, {note:a.note||e.note||"", hide:!!a.hide, set:(+a.min||+a.max) ? {min:+a.min||0, max:+a.max||9999} : null}); })
+    .sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:(a.name<b.name?-1:1));
+}
+// the student's rating for these tournaments: the Israeli one when there is one (ICF limits are by it), else the main rating
+function tourRating(s){
+  const icfR = sortBy((s.ratings||[]).filter(r=>r.source==="ICF" && +r.value>0), "date").pop();
+  return icfR ? +icfR.value : (+s.rating>0 ? +s.rating : 0);
+}
+const rangeLbl = r=>r.min && r.max<9999 ? "\u2066"+r.min+"–"+r.max+"\u2069" : r.max<9999 ? "Up to "+r.max : "From "+r.min;
+// what the limits say, for a label: the coach's, a section's, the event's, open, or not listed
+function tourLimits(e){
+  if (e.set) return {text:rangeLbl(e.set), mine:true};
+  const secs = (e.sections||[]).filter(x=>x.min!=null || x.max!=null);
+  if (e.ranges && e.ranges.length) return {text:e.ranges.map(rangeLbl).join(" · ")+(e.open?" · open sections":"")};
+  if (secs.length) return {text:secs.map(x=>{ const nm = x.name.trim(), lim = [x.min, x.max].filter(n=>n!=null && +n>0 && +n<9999); return lim.length && lim.every(n=>nm.includes(String(n))) ? nm : nm+": "+rangeLbl({min:+x.min||0, max:x.max==null?9999:+x.max}); }).join(" · ")};
+  if (e.open) return {text:"Open to all ratings"};
+  return {text:"", none:true};
+}
+// does it fit the student's rating: true, false, or null (not known)
+function tourFits(e, s){
+  const r = tourRating(s), inR = x=>r>=(+x.min||0) && r<=(x.max==null?9999:+x.max);
+  if (e.set) return r ? inR(e.set) : null;
+  if (e.open) return true;
+  const rs = (e.ranges||[]).concat((e.sections||[]).filter(x=>x.min!=null || x.max!=null));
+  if (!rs.length || !r) return null;
+  return rs.some(inR);
+}
+const tourRecFor = (e, s)=>STUDENT() ? (toursOf().rec||[]).includes(e.id) : ((toursOf().rec||{})[e.id]||[]).some(k=>k===s.id || (k.startsWith("g:") && (s.clubIds||[]).includes(k.slice(2))));
+function tourWhen(e){
+  const ds = (e.dates||[e.start]).filter(Boolean), f = d=>fmtDate(d,{weekday:"short",day:"numeric",month:"short"});
+  if (ds.length>2) return f(ds[0])+" – "+f(ds[ds.length-1])+" · "+ds.length+" dates";
+  return ds.length===2 && e.src==="own" ? f(ds[0])+" – "+f(ds[1]) : ds.map(f).join(", ");
+}
+const tourRounds = e=>Math.max(0, ...Object.values(e.rounds||{}).flatMap(x=>(String(x).match(/\d+/g)||[]).map(Number)));
+// a tournament as the student's own entry (Games → Tournaments → Add, filled in)
+function tourEntry(e){
+  const ds = (e.dates||[]).filter(Boolean), weekly = e.src==="icf" && ds.length>1;
+  return Object.assign({name:e.name, location:e.club||e.place||"", format:TOUR_KINDS[e.kind]||"Classical", rounds:tourRounds(e)||"", tour:e.id},
+    weekly ? {roundDates:ds, start:ds[0]} : {start:e.start, end:e.end && e.end!==e.start ? e.end : ""});
+}
+const tourAdded = (e, s)=>(s.tournaments||[]).some(x=>x.tour===e.id || (x.name===e.name && x.start===e.start));
+function tourRow(e, s, opts){
+  const L = tourLimits(e), fit = s ? tourFits(e, s) : null, rec = s && tourRecFor(e, s), added = s && tourAdded(e, s);
+  const T = toursOf(), recN = !STUDENT() && !s ? ((T.rec||{})[e.id]||[]).length : 0;
+  const fits = !s && !STUDENT() ? state.students.filter(x=>x.active && !x.self && tourFits(e, x)===true) : [];
+  return '<li style="align-items:flex-start"><div class="main"><div class="title">'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.name)+' <span aria-hidden="true">↗</span></a>':esc(e.name))+
+      (e.src==="own"?' <span class="tag">'+(STUDENT()?'Added by '+esc(coachNm()):'Yours')+'</span>':'')+(rec?' <span class="tag ok">Recommended</span>':'')+(e.hide?' <span class="tag">Hidden</span>':'')+'</div>'+
+    '<div class="small muted">'+[esc(tourWhen(e)), e.time?'<span dir="ltr">'+esc(e.time)+'</span>':'', e.club?'<span>'+esc(e.club)+'</span>':'', TOUR_KINDS[e.kind]?'<span>'+esc(TOUR_KINDS[e.kind])+'</span>':''].filter(Boolean).join(" · ")+'</div>'+
+    ((e.sections||[]).length>1?'<div class="small muted"><span>Sections:</span> <bdi>'+e.sections.map(x=>esc(x.name.trim())).join(", ")+'</bdi></div>':'')+
+    '<div class="small" style="margin-top:2px">'+(L.none ? '<span class="muted">Rating limits not listed — see the link</span>' : '<span class="tag'+(L.mine?' ok':'')+'">'+esc(L.text)+'</span>')+(e.age?' <span class="tag">'+esc("Up to age "+e.age)+'</span>':'')+
+      (s && fit===true ? ' <span class="tag ok">Fits '+(STUDENT() && !PARENT()?'your':esc(firstName(s))+'’s')+' rating</span>' : s && fit===false ? ' <span class="tag warn">Not '+(STUDENT() && !PARENT()?'your':esc(firstName(s))+'’s')+' rating</span>' : '')+'</div>'+
+    (e.note?'<div class="small" style="margin-top:2px"><span class="muted">'+(STUDENT()?'Note from '+esc(coachNm())+':':'Your note:')+'</span> '+esc(e.note)+'</div>':'')+
+    (fits.length?'<div class="small" style="margin-top:2px"><span class="muted">Fits:</span> '+fits.slice(0,5).map(x=>esc(fullName(x))).join(", ")+(fits.length>5?' <span class="muted">+'+(fits.length-5)+'</span>':'')+'</div>':'')+
+    '</div><div class="row-actions" style="flex-direction:column;align-items:flex-end">'+
+    (s ? (added ? '<span class="small muted">In '+(STUDENT() && !PARENT()?'your':esc(firstName(s))+'’s')+' tournaments ✓</span>' : (PARENT() ? '' : '<button class="btn small primary" data-a="tAdd" data-id="'+esc(e.id)+'">Add to '+(STUDENT()?'my':esc(firstName(s))+'’s')+' tournaments</button>'))+
+        (!STUDENT() && !s.self ? '<button class="btn small ghost" data-a="tRecOne" data-id="'+esc(e.id)+'">'+(rec?'Recommended ✓':'Recommend')+'</button>' : '')
+      : '<button class="btn small" data-a="tRec" data-id="'+esc(e.id)+'">Recommend…'+(recN?' ('+recN+')':'')+'</button>'+
+        '<button class="btn small ghost" data-a="'+(e.src==="own"?'tEdit':'tSet')+'" data-id="'+esc(e.id)+'">'+(e.src==="own"?'Edit':'Limits & note')+'</button>'+
+        (e.src==="icf"?'<button class="btn small ghost" data-a="tHide" data-id="'+esc(e.id)+'">'+(e.hide?'Show':'Hide')+'</button>':''))+
+    '</div></li>';
+}
+function tourFrom(){
+  if (icf.state==="none") return '<p class="small muted" style="margin:8px 0 0">The Israel Chess Federation calendar isn’t set up yet.</p>';
+  if (icf.state==="error" && !icf.list) return '<p class="small muted" style="margin:8px 0 0">The tournament calendar couldn’t be loaded. Check your connection.</p>';
+  return icf.at ? '<p class="small muted" style="margin:8px 0 0">From the Israel Chess Federation’s calendar (chess.org.il), updated '+esc(fmtDate(icf.at.slice(0,10),{day:"numeric",month:"short"}))+'. Rating limits are read from each tournament’s name and announcement — check the link before signing up.</p>' : '';
+}
+let tourQ = {q:"", kind:"", hidden:false};
+const tourMatch = e=>(!tourQ.kind || e.kind===tourQ.kind) && (!tourQ.q || (e.name+" "+(e.club||"")+" "+(e.place||"")).toLowerCase().includes(tourQ.q.toLowerCase()));
+function tourFilters(){
+  return '<div class="row-actions" style="align-items:center;margin:0 0 10px;flex-wrap:wrap"><input type="search" id="tourQ" placeholder="Search by name or club" value="'+esc(tourQ.q)+'" style="max-width:240px">'+
+    '<div class="seg" role="group" aria-label="Time control">'+[["","All"],["classical","Classical"],["rapid","Rapid"],["blitz","Blitz"]].map(([k,l])=>'<button type="button" class="'+(tourQ.kind===k?"on":"")+'" data-a="tKind" data-id="'+k+'">'+l+'</button>').join("")+'</div></div>';
+}
+function bindTourFilters(el){ const q = el.querySelector("#tourQ"); if (q) q.addEventListener("input", ()=>{ tourQ.q = q.value; clearTimeout(q._t); q._t = setTimeout(()=>{ render(); const n = $("#tourQ"); if (n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); }); }
+// the coach's page
+function pTours(v){
+  loadIcf();
+  const all = tourList(), shown = all.filter(e=>(tourQ.hidden || !e.hide) && tourMatch(e)), nHid = all.filter(e=>e.hide).length;
+  const months = {}; shown.forEach(e=>{ const m = e.start.slice(0,7); (months[m] = months[m]||[]).push(e); });
+  v.innerHTML = '<div class="page-head"><div><h1>Tournaments</h1><p class="sub" style="margin:4px 0 0">Tournaments coming up in the next 3 months. Recommend one to a student or a group, set its rating limits, or add your own. Students see them in Games → Find tournaments.</p></div><div class="row-actions"><button class="btn primary" data-a="tNew">Add tournament</button></div></div>'+
+    tourFilters()+
+    (icf.loading && !icf.list ? '<p class="empty">Loading the tournament calendar…</p>' : !shown.length ? '<p class="empty">'+(all.length ? 'No tournaments match.' : 'No tournaments coming up yet.')+'</p>' :
+      Object.keys(months).sort().map(m=>'<div class="date-group"><h3>'+esc(fmtDate(m+"-01",{month:"long",year:"numeric"}))+' <span class="muted small">('+months[m].length+')</span></h3><section class="panel" style="padding:4px 18px"><ul class="list">'+months[m].map(e=>tourRow(e, null)).join("")+'</ul></section></div>').join(""))+
+    (nHid?'<p class="small" style="margin:8px 0 0"><button type="button" class="linkish" data-a="tShowHid">'+(tourQ.hidden?'Leave out the hidden ones':'Show hidden ('+nHid+')')+'</button></p>':'')+tourFrom();
+  bindTourFilters(v);
+  bindActions(v, tourActs(null));
+}
+const findTour = id=>tourList().find(e=>e.id===id) || (toursOf().own||[]).find(e=>e.id===id);
+function tourActs(s){
+  const T = ()=>toursOf(), save = msg=>{ saveSettings(); render(); if (msg) toast(msg); };
+  return {
+    tKind:k=>{ tourQ.kind = k; render(); }, tShowHid:()=>{ tourQ.hidden = !tourQ.hidden; render(); },
+    tShowAll:()=>{ tourAll = !tourAll; render(); },
+    tHide:id=>{ const a = (T().adj = T().adj||{}); a[id] = Object.assign({}, a[id], {hide:!(a[id]||{}).hide}); if (!a[id].hide) delete a[id].hide; save(a[id].hide ? "Hidden — students don’t see it" : "Shown again"); },
+    tSet:id=>{ const e = findTour(id); if (!e) return; const a = (T().adj||{})[id]||{};
+      openForm({title:e.name, submit:"Save", fields:[
+        {name:"min",label:"Lowest rating",type:"number",value:a.min||"",min:0,placeholder:"No lower limit"},
+        {name:"max",label:"Highest rating",type:"number",value:a.max||"",min:0,placeholder:"No upper limit"},
+        {name:"note",label:"Note for students (optional)",value:a.note||"",full:true,placeholder:"e.g. Good first rated tournament",hint:"Your limits replace the ones read from the announcement (now: "+(tourLimits(Object.assign({}, e, {set:null})).text||"not listed")+")."}],
+        onSubmit:d=>{ if (d.min && d.max && +d.max<=+d.min) return "The highest rating must be above the lowest.";
+          const adj = (T().adj = T().adj||{}), x = Object.assign({}, adj[id]); x.min = d.min===""?"":+d.min; x.max = d.max===""?"":+d.max; x.note = d.note.trim();
+          Object.keys(x).forEach(k=>{ if (x[k]==="" || x[k]===false) delete x[k]; }); if (Object.keys(x).length) adj[id] = x; else delete adj[id]; save("Saved"); }}); },
+    tNew:()=>tourOwn(null), tEdit:id=>tourOwn((T().own||[]).find(x=>x.id===id)),
+    tRec:id=>{ const e = findTour(id); if (!e) return; const cur = ((T().rec||{})[id]||[]);
+      const kids = sortBy(state.students.filter(x=>x.active && !x.self), "name"), groups = clubsSorted();
+      openForm({title:"Recommend — "+e.name, submit:"Save", fields:[
+        ...(groups.length ? [{name:"groups",label:"Club groups",type:"checks",full:true,options:groups.map(r=>["g:"+r.id, clubName(r)]),value:cur.filter(k=>k.startsWith("g:")).join(",")}] : []),
+        {name:"kids",label:"Students",type:"checks",compact:true,full:true,placeholder:"Choose students",options:kids.map(x=>[x.id, fullName(x)+(tourFits(e,x)===true?" ✓":"")]),value:cur.filter(k=>!k.startsWith("g:")).join(","),
+          hint:"✓ fits their rating. They see it at the top of Find tournaments, marked Recommended."}],
+        onSubmit:d=>{ const L = [...(d.groups||"").split(","), ...(d.kids||"").split(",")].filter(Boolean), rec = (T().rec = T().rec||{});
+          if (L.length) rec[id] = L; else delete rec[id]; save(L.length ? "Recommended" : "No longer recommended"); }}); },
+    tRecOne:id=>{ const rec = (T().rec = T().rec||{}), L = rec[id]||[], on = L.includes(s.id);
+      rec[id] = on ? L.filter(k=>k!==s.id) : L.concat([s.id]); if (!rec[id].length) delete rec[id]; save(on ? "No longer recommended to "+firstName(s) : "Recommended to "+firstName(s)); },
+    tAdd:id=>{ const e = findTour(id); if (!e || !s) return; tourPrefill = tourEntry(e); location.hash = "#/student/"+s.id+"/tournaments"; } };
+}
+function tourOwn(x){
+  const T = toursOf(), isNew = !x, t = today();
+  openForm({title:isNew ? "Add tournament" : "Edit tournament", submit:isNew ? "Add" : "Save", fields:[
+      {name:"name",label:"Tournament",value:x?.name||"",required:true,full:true},
+      {name:"start",label:"Start date",type:"date",value:x?.start||addDays(t,14)},{name:"end",label:"End date",type:"date",value:x?.end||""},
+      {name:"place",label:"Where",value:x?.place||"",placeholder:"e.g. Haifa club"},{name:"kind",label:"Time control",type:"select",options:[["classical","Classical"],["rapid","Rapid"],["blitz","Blitz"]],value:x?.kind||"classical"},
+      {name:"min",label:"Lowest rating",type:"number",value:x?.min||"",min:0,placeholder:"No lower limit"},{name:"max",label:"Highest rating",type:"number",value:x?.max||"",min:0,placeholder:"No upper limit"},
+      {name:"url",label:"Link (optional)",value:x?.url||"",full:true,placeholder:"https://…"},
+      {name:"note",label:"Note for students (optional)",value:x?.note||"",full:true}],
+    danger: isNew ? null : {label:"Delete", onClick:()=>confirmBox("Delete "+x.name+"?", "Students won’t see it any more.", "Delete", ()=>{ T.own = (T.own||[]).filter(y=>y.id!==x.id); if (T.rec) delete T.rec[x.id]; saveSettings(); render(); toast("Tournament deleted"); })},
+    onSubmit:d=>{ if (!d.start) return "Choose the start date."; if (d.end && d.end<d.start) return "The end date can’t be before the start.";
+      if (d.min && d.max && +d.max<=+d.min) return "The highest rating must be above the lowest.";
+      if (d.url && !/^https?:\/\//.test(d.url.trim())) d.url = "https://"+d.url.trim();
+      const y = Object.assign(x || {id:"own-"+uid()}, {name:d.name.trim(), start:d.start, end:d.end||"", place:d.place.trim(), kind:d.kind, min:d.min===""?"":+d.min, max:d.max===""?"":+d.max, url:(d.url||"").trim(), note:d.note.trim()});
+      if (isNew) (T.own = T.own||[]).push(y); saveSettings(); render(); toast(isNew ? "Tournament added" : "Saved"); }});
+}
+// Games → Find tournaments, for a student (and the coach on a student's page): recommended, fitting the rating, the rest
+let tourAll = false, tourPrefill = null;
+function tFind(el, s){
+  loadIcf();
+  const all = tourList().filter(e=>!e.hide && tourMatch(e)), rec = all.filter(e=>tourRecFor(e, s)), rest = all.filter(e=>!tourRecFor(e, s));
+  const fit = rest.filter(e=>tourFits(e, s)===true), unk = rest.filter(e=>tourFits(e, s)===null), out = rest.filter(e=>tourFits(e, s)===false);
+  const r = tourRating(s), own = STUDENT() && !PARENT(), list = xs=>'<ul class="list">'+xs.map(e=>tourRow(e, s)).join("")+'</ul>';
+  el.innerHTML = groupNav(s, "find")+tourFilters()+
+    (icf.loading && !icf.list ? '<p class="empty">Loading the tournament calendar…</p>' :
+      (rec.length ? panel(STUDENT() ? "Recommended by "+coachNm() : "Recommended to "+firstName(s), list(rec))+'<div style="height:16px"></div>' : '')+
+      panel(r ? (own ? "Fits your rating ("+r+")" : "Fits "+firstName(s)+"’s rating ("+r+")") : "Tournaments coming up", (r ? fit : fit.concat(unk)).length ? list(r ? fit : fit.concat(unk)) : '<p class="empty">'+(r ? 'None found in the next 3 months.' : 'No tournaments coming up yet.')+'</p>')+
+      (r && unk.length ? '<div style="height:16px"></div>'+panel("Rating limits not listed", '<p class="small muted" style="margin-top:0">Check the link to see who can play.</p>'+list(unk)) : '')+
+      (out.length ? '<p class="small" style="margin:12px 0 0"><button type="button" class="linkish" data-a="tShowAll">'+(tourAll ? 'Leave out the ones for other ratings' : 'Show the ones for other ratings ('+out.length+')')+'</button></p>'+(tourAll ? '<div style="height:8px"></div>'+panel("For other ratings", list(out)) : '') : ''))+
+    (!r ? '<p class="small muted" style="margin:10px 0 0">'+(own ? 'Add your rating on Progress to see which tournaments fit it.' : 'With a rating, the tournaments that fit it are shown first.')+'</p>' : '')+tourFrom();
+  bindTourFilters(el);
+  bindActions(el, tourActs(s));
+}
 const playDates = x=>Array.isArray(x.roundDates) && x.roundDates.length ? x.roundDates : null;
 const tourNext = (x, t)=>{ const pd = playDates(x); return pd ? (pd.find(d=>d>=t) || pd[pd.length-1]) : x.start; };
 const tourKey = x=>String(x.name||"").trim().replace(/\s+/g," ").toLowerCase();
@@ -7392,6 +7567,8 @@ function tTournaments(el, s){
     expect:id=>{ const x = s.tournaments.find(y=>y.id===id); openForm({title:"Expected score — "+x.name, submit:"Save", fields:[{name:"expected",label:"Expected score",value:x.expected||"",placeholder:x.rounds?"e.g. "+Math.ceil(x.rounds/2)+"/"+x.rounds:"e.g. 5/9",hint:STUDENT() ? "Your own prediction" : "The student's own prediction"}],
       onSubmit:d=>{ if (d.expected && !parseScore(d.expected, x.rounds)) return "Write it like 5/9 or 5.5/9."; x.expected = d.expected; saveStudent(s); render(); toast("Expected score saved"); }}); },
     games:id=>{ gameFilter = {status:"all", tid:id, op:""}; location.hash = "#/student/"+s.id+"/games"; }, add:()=>crud(s,"tournaments",null,fields(null),"tournament","Tournament",validate,null,after), edit:id=>{ const x = s.tournaments.find(y=>y.id===id); crud(s,"tournaments",x,fields(x),"tournament","Tournament",validate,null,after); } });
+  // from Find tournaments: Add, filled in
+  if (tourPrefill){ const p = tourPrefill; tourPrefill = null; crud(s,"tournaments",null,fields(p),"tournament","Tournament",validate,null,(y,isNew)=>{ if (isNew && p.tour) y.tour = p.tour; after(y,isNew); }); }
 }
 
 function editPayment(s, x){
@@ -8527,6 +8704,7 @@ function pSettings(v){
 
 /* ---------- Hebrew ---------- */
 const HE = {
+  "Find tournaments":"מציאת טורנירים", "Recommended":"מומלץ", "Hidden":"מוסתר", "Yours":"שלך", "Sections:":"בתים:", "Rating limits not listed — see the link":"מגבלות הדירוג לא פורסמו — ראו בקישור", "Open to all ratings":"פתוח לכל הדירוגים", "open sections":"בתים פתוחים", "Fits:":"מתאים ל:", "Your note:":"ההערה שלך:", "Recommend…":"להמליץ…", "Limits & note":"מגבלות והערה", "Search by name or club":"חיפוש לפי שם או מועדון", "Leave out the hidden ones":"להסתיר את המוסתרים", "Tournaments coming up in the next 3 months. Recommend one to a student or a group, set its rating limits, or add your own. Students see them in Games → Find tournaments.":"טורנירים בשלושת החודשים הקרובים. אפשר להמליץ על טורניר לתלמיד או לקבוצה, לקבוע את מגבלות הדירוג שלו או להוסיף טורניר משלך. התלמידים רואים אותם במשחקים ← מציאת טורנירים.", "Loading the tournament calendar…":"טוען את לוח הטורנירים…", "No tournaments match.":"אין טורנירים מתאימים.", "No tournaments coming up yet.":"אין עדיין טורנירים קרובים.", "The Israel Chess Federation calendar isn’t set up yet.":"לוח הטורנירים של איגוד השחמט עוד לא הוגדר.", "The tournament calendar couldn’t be loaded. Check your connection.":"לא הצלחנו לטעון את לוח הטורנירים. בדקו את החיבור.", "Lowest rating":"דירוג מינימלי", "Highest rating":"דירוג מקסימלי", "No lower limit":"ללא מינימום", "No upper limit":"ללא מקסימום", "Note for students (optional)":"הערה לתלמידים (לא חובה)", "e.g. Good first rated tournament":"למשל: טורניר ראשון טוב למד כושר", "Saved":"נשמר", "Hidden — students don’t see it":"הוסתר — התלמידים לא רואים אותו", "Shown again":"מוצג שוב", "Choose students":"בחירת תלמידים", "✓ fits their rating. They see it at the top of Find tournaments, marked Recommended.":"✓ מתאים לדירוג שלהם. הם רואים אותו בראש „מציאת טורנירים”, מסומן כמומלץ.", "No longer recommended":"ההמלצה בוטלה", "e.g. Haifa club":"למשל: מועדון חיפה", "Link (optional)":"קישור (לא חובה)", "Students won’t see it any more.":"התלמידים לא יראו אותו יותר.", "Choose the start date.":"בחרו תאריך התחלה.", "The end date can’t be before the start.":"תאריך הסיום לא יכול להיות לפני ההתחלה.", "The highest rating must be above the lowest.":"הדירוג המקסימלי חייב להיות גבוה מהמינימלי.", "Rating limits not listed":"מגבלות דירוג לא פורסמו", "Check the link to see who can play.":"בדקו בקישור מי יכול לשחק.", "None found in the next 3 months.":"לא נמצאו בשלושת החודשים הקרובים.", "Tournaments coming up":"טורנירים קרובים", "For other ratings":"לדירוגים אחרים", "Leave out the ones for other ratings":"להסתיר את הטורנירים לדירוגים אחרים", "Add your rating on Progress to see which tournaments fit it.":"הוסיפו את הדירוג שלכם בהתקדמות כדי לראות אילו טורנירים מתאימים לו.", "With a rating, the tournaments that fit it are shown first.":"כשיש דירוג, הטורנירים שמתאימים לו מוצגים קודם.", "Add to my tournaments":"להוסיף לטורנירים שלי", "In your tournaments ✓":"בטורנירים שלך ✓", "Fits your rating":"מתאים לדירוג שלך", "Not your rating":"לא לדירוג שלך", "Recommended ✓":"מומלץ ✓", "Recommend":"להמליץ", 
   "Report another payment":"דיווח על תשלום נוסף", "Payment sent":"התשלום נשלח", "Paid something else as well?":"שילמת גם על משהו נוסף?", "Sent!":"נשלח!", "OK":"אישור", "Unpaid":"לא שולם", "Possible duplicate":"ייתכן שזה כפול",
   "This browser couldn’t sign up for alerts.":"הדפדפן הזה לא הצליח להירשם להתראות.", "Turning on alerts didn’t finish.":"הפעלת ההתראות לא הסתיימה.",
   "Alerts weren’t allowed. Tap “Try again” and choose Allow.":"ההתראות לא אושרו. הקישו על „לנסות שוב” ובחרו „אישור”.",
@@ -9034,6 +9212,13 @@ const heCoach = (c, bare)=>c==="your coach" ? (bare ? "המאמן" : "המאמן
 const heSide = c=>c==="Black" ? "שחור" : c==="White" ? "לבן" : c;
 const heRating = r=>r==="FIDE" ? "פיד״ה" : r==="ICF" ? "איגוד" : r==="FIDE Rapid" ? "פיד״ה רפיד" : r==="FIDE Blitz" ? "פיד״ה בליץ" : r==="Online" ? "אונליין" : r;
 const HE_RX = [
+  [/^(\d+) dates$/, "$1 מועדים"], [/^Up to (\d+)$/, "עד $1"], [/^From (\d+)$/, "מ־$1"], [/^Up to age (\d+)$/, "עד גיל $1"], [/^(.+): Up to (\d+)$/, "$1: עד $2"], [/^(.+): From (\d+)$/, "$1: מ־$2"],
+  [/^Fits your rating \((\d+)\)$/, "מתאימים לדירוג שלך ($1)"], [/^Fits (.+)’s rating \((\d+)\)$/, "מתאימים לדירוג של $1 ($2)"], [/^Fits (.+)’s rating$/, "מתאים לדירוג של $1"], [/^Not (.+)’s rating$/, "לא לדירוג של $1"],
+  [/^Recommended by (.+)$/, (m,c)=>"מומלצים ע״י "+heCoach(c)], [/^Recommended to (.+)$/, "מומלצים ל$1"], [/^No longer recommended to (.+)$/, "ההמלצה ל$1 בוטלה"], [/^Note from (.+):$/, (m,c)=>"הערה מ"+heCoach(c)+":"], [/^Added by (.+)$/, (m,c)=>"נוסף ע״י "+heCoach(c)],
+  [/^Add to (.+)’s tournaments$/, "להוסיף לטורנירים של $1"], [/^In (.+)’s tournaments ✓$/, "בטורנירים של $1 ✓"], [/^Show hidden \((\d+)\)$/, "להציג מוסתרים ($1)"], [/^Show the ones for other ratings \((\d+)\)$/, "להציג טורנירים לדירוגים אחרים ($1)"],
+  [/^Recommend… \((\d+)\)$/, "להמליץ… ($1)"], [/^Recommend — (.+)$/, "המלצה — $1"],
+  [/^From the Israel Chess Federation’s calendar \(chess\.org\.il\), updated (.+)\. Rating limits are read from each tournament’s name and announcement — check the link before signing up\.$/, "מלוח הטורנירים של איגוד השחמט (chess.org.il), עודכן $1. מגבלות הדירוג נקראות משם הטורניר ומההודעה עליו — בדקו בקישור לפני ההרשמה."],
+  [/^Your limits replace the ones read from the announcement \(now: (.+)\)\.$/, (m,x)=>"המגבלות שלך מחליפות את אלה שנקראו מההודעה (כעת: "+(x==="not listed"?"לא פורסמו":heT(x))+")."],
   [/^(\d+) new$/, (m,n)=>n==="1" ? "1 חדש" : n+" חדשים"], [/^(\d+) lesson requests?$/, (m,n)=>n==="1" ? "בקשת שיעור אחת" : n+" בקשות שיעור"], // the menu's counts, read aloud
   [/^Your coach suggests a new time: (.+)$/, "המאמן מציע זמן חדש: $1"], [/^Your lesson moves to (.+)\.$/, "השיעור יוזז ל־$1."],
   [/^After you pay, let (.+) know here\. It shows in your statement once \1 confirms it\.$/, (m,c)=>"אחרי התשלום אפשר לעדכן כאן את "+heCoach(c)+". התשלום יופיע בפירוט אחרי שיאושר."],

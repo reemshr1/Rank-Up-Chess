@@ -15,9 +15,9 @@ const stu = (id, name, extra) => Object.assign({ id, name, active: true, rate: 1
   repertoire: [{ id: 'r1', color: 'White', name: 'Italian Game', firstMove: '1.e4' }], tournaments: [{ id: 'tr1', name: 'Haifa Open', start: addDays(t, 9), end: addDays(t, 11) }, { id: 'tr0', name: 'Rapid Cup', start: addDays(t, -14), result: '4/6', expected: '3/6', rounds: 6 }],
   payments: [{ id: 'p1', date: addDays(t, -6), amount: 100, method: 'Bit' }], charges: [], books: [{ id: 'bk1', title: 'Silman', status: 'Reading', pages: 500, page: 100 }], slots: [], training: [], requests: [],
   fitness: [{ id: 'f1', date: addDays(t, -2), activity: 'Running', minutes: 25 }], fitnessGoal: 2, sleep: [], createdAt: addDays(t, -90) }, extra);
-const coachPages = ['#/dashboard', '#/students', '#/student/st-a/overview', '#/student/st-a/sessions', '#/student/st-a/work', '#/student/st-a/fitness', '#/student/st-a/books', '#/student/st-a/tournaments',
+const coachPages = ['#/dashboard', '#/students', '#/student/st-a/overview', '#/student/st-a/sessions', '#/student/st-a/work', '#/student/st-a/fitness', '#/student/st-a/books', '#/student/st-a/tournaments', '#/student/st-a/find', '#/tournaments',
   '#/student/st-a/games', '#/student/st-a/studied', '#/student/st-a/repertoire', '#/student/st-a/assignments', '#/student/st-a/payments', '#/schedule', '#/club', '#/assignments', '#/assignment/as-1', '#/payments', '#/settings'];
-const studentPages = id => ['#/home', '#/student/' + id + '/assignments', '#/student/' + id + '/work', '#/student/' + id + '/fitness', '#/student/' + id + '/books', '#/student/' + id + '/tournaments',
+const studentPages = id => ['#/home', '#/student/' + id + '/assignments', '#/student/' + id + '/work', '#/student/' + id + '/fitness', '#/student/' + id + '/books', '#/student/' + id + '/tournaments', '#/student/' + id + '/find',
   '#/student/' + id + '/games', '#/student/' + id + '/studied', '#/student/' + id + '/repertoire', '#/progress', '#/schedule', '#/payments'];
 (async () => {
   const b = await chromium.launch();

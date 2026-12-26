@@ -19,7 +19,7 @@ and that folder's `node_modules` added to NODE_PATH.
 ## What's covered
 
 The old suite (82 browser tests, the Postgres rule tests and the push-function harness) was lost when the session's
-temporary folder was wiped, and rebuilt here: 45 files, 880 checks, all passing together (`tests/run.sh`, about
+temporary folder was wiped, and rebuilt here: 47 files, 880 checks, all passing together (`tests/run.sh`, about
 23 minutes). The browser tests load the app over http (`serve.js`), as a real site.
 
 Files:
@@ -31,6 +31,7 @@ Files:
 - coach-games — PGN import, games, tournaments (rounds, dates, expected/actual, rating change, assistance), model games, repertoire (old: testtour, testrounds, testassist, testgames2, testrep)
 - coach-payments — ledger, lesson payments, oldest first, charges, edit, reminder, show to student, Payments page, CSV (old: testpaylesson, testpayedit, testpayshare)
 - club-move — a club class meeting moved to another date: from the class page and the schedule, on the new date and not the old (coach and student), Changed dates, not onto a date it already meets, attendance moves with it, back to the usual, Hebrew
+- tournaments — the coach's Tournaments page (the calendar by month, limits read or not listed, who fits, filters, limits & note, hide, recommend to a group and a student, own tournaments) and Find tournaments (student: recommended, fits, not listed, other ratings; Add fills the form; parent without Add; a player without a coach; Hebrew; calendar not set up)
 - schedule-short — the week grid with a 45- and a 30-minute lesson: name and time fit their box (computer, phone, student), free time drawn around the lessons with its own hours, parts of 30 minutes or less not drawn
 - coach-schedule — week, tournament clash (handled, Undo, cleared by a move), move with confirmation, free time with a place and a second place, club classes (one date's time, back to usual, cancel a date), attendance (old: testweek, testclashok, testtwoplaces, testoffers, testclub, testclubstu, testattend)
 - coach-assignments — new assignment, PGN paste and upload (split), game notes, student opens and marks done, feedback and review, filters, library, whole group (old: testgroup, testlib parts)
@@ -57,6 +58,7 @@ Files:
 - deploy — the site under /Rank-Up-Chess/ over http: no missing files, manifest, icons, service worker files (old: testghpages)
 - lichess, lichess-student — Lichess puzzles added by themselves
 - streaks — practice days in a row (a missed day ends it, earned medals stay), fitness weeks each judged by its own goal, 0-minute entries not practice
+- tournaments-fn — the nightly tournament calendar job (supabase/functions/tournaments) in Deno against a stand-in chess.org.il: refused without the secret; 3 months, 20 days an answer, a crowded day on its own; one entry per event with its dates, rounds, club, sections; each page read once; limits, age and time control from the name, sections and announcement; without tournaments.sql run
 - lichess-fn — the hourly Lichess job (supabase/functions/lichess) in Deno: each morning's Lichess and Chess.com ratings and play-time totals; a player's record, a student's outbox, the app's rules, deleted entries, links not shared, Lichess busy, a record saved meanwhile
 - online-ratings — Lichess / Chess.com ratings in the app: Home's tile without a FIDE rating, where they come from, the rating lists, Hebrew
 - play-times — When do you play best: a bar per hour, best and worst hour (5 games or more), the All / Rapid / Blitz / Bullet switch, coach, student and player views, no card without games, Hebrew
