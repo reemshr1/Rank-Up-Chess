@@ -14,6 +14,7 @@ const li = (d, id, name, rounds, club, secs, content) => '<li>' + dmy(d) + '&nbs
 // the calendar: a weekly event on 3 Fridays, an announcement with levels, sections with limits, a crowded day (25 events), one after 3 months
 const rows = [];
 [0, 7, 14].forEach((n, i) => rows.push([D(n), li(D(n), 500, 'שישי מהיר פ&quot;ת', 'סיבובים ' + (i * 4 + 1) + ' - ' + (i * 4 + 4), 'הפועל פתח תקוה', [[500, 'ארד'], [501, 'כסף'], [502, 'זהב עד 2000']])]));
+rows.push([D(0), '<li>' + dmy(D(0)) + '&nbsp;<a href="/Tournaments/SearchLeagues.aspx?LeagueType=2">ליגת נוער</a>&nbsp;<i>סיבובים 15 - 16</i></li>']); // a league: not an event to sign up for (and the answer has fewer than 20 events, not the last)
 rows.push([D(1), li(D(1), 6400, 'סבב החורף ימי שישי', 'סיבוב 2', 'שחמט לכל', [], true)]);
 rows.push([D(2), li(D(2), 600, 'תחרות החורף המשנית הרצליה עד 1800', 'סיבובים 1 - 7', 'הרצליה')]);
 rows.push([D(2), li(D(2), 601, 'תחרות למדכושר זרקור לשחקנים 1200-1700', 'סיבובים 1 - 5', 'זרקור')]);
@@ -62,7 +63,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const r1 = await call({ action: 'sync', secret, now: NOW });
     check(r1.status === 200 && !r1.body.errors.length, 'one run ' + JSON.stringify(r1.body));
     const L = db.cal[0].list, ev = id => L.find(e => e.id === id) || {};
-    check(asked[0] === T && asked.includes(D(20) + '!') && asked.includes(D(21)), 'the calendar is read from today, 20 days an answer; a day with more than 20 events on its own: ' + asked.join(' '));
+    check(asked[0] === T && asked.includes(D(20) + '!') && asked.includes(D(21)), 'the calendar is read from today, 20 lines an answer (one a league, not kept); a day with more than 20 events on its own: ' + asked.join(' '));
     check(L.length === 1 + 1 + 3 + 25 + 1 && !L.some(e => e.id === 't900'), 'one entry per event, up to 3 months ahead (' + L.length + ')');
     const w = ev('t500');
     check(w.dates.join() === [D(0), D(7), D(14)].join() && w.start === D(0) && w.end === D(14) && w.rounds[D(7)] === '5 - 8' && w.club === 'הפועל פתח תקוה' && w.name === 'שישי מהיר פ"ת', 'a weekly event: one entry with its 3 dates, the rounds of each, the club');

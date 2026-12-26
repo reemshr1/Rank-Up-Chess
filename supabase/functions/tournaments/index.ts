@@ -62,9 +62,10 @@ async function page(day: string, strict: boolean) {
 export async function calendar(from: string, to: string, get = page) {
   const out: Row[] = [], seen = new Set<string>(); let day = from;
   for (let n = 0; n < 60 && day <= to; n++) {
-    const rows = await get(day, false); await wait(PAUSE);
-    rows.forEach(r => { const k = r.date + "|" + r.id; if (!seen.has(k) && r.date >= from && r.date <= to) { seen.add(k); out.push(r); } });
-    if (rows.length < 20) break;
+    const rows = await get(day, false); await wait(PAUSE); let added = 0;
+    rows.forEach(r => { const k = r.date + "|" + r.id; if (!seen.has(k) && r.date >= from && r.date <= to) { seen.add(k); out.push(r); added++; } });
+    // the end: nothing new (an answer can have fewer than 20 events and not be the last: a league line isn't one)
+    if (!rows.length || (!added && rows[rows.length - 1].date > day)) break;
     const last = rows[rows.length - 1].date;
     if (last <= day) { (await get(day, true)).forEach(r => { const k = r.date + "|" + r.id; if (!seen.has(k)) { seen.add(k); out.push(r); } }); await wait(PAUSE); day = addDays(day, 1); }
     else day = last;
