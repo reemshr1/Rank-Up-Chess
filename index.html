@@ -7346,7 +7346,7 @@ function tourLimits(e){
   if (e.set) return {text:rangeLbl(e.set), mine:true};
   const secs = (e.sections||[]).filter(x=>x.min!=null || x.max!=null);
   if (e.ranges && e.ranges.length) return {text:e.ranges.map(rangeLbl).join(" · ")+(e.open?" · open sections":"")};
-  if (secs.length) return {text:secs.map(x=>{ const nm = x.name.trim(), lim = [x.min, x.max].filter(n=>n!=null && +n>0 && +n<9999); return lim.length && lim.every(n=>nm.includes(String(n))) ? nm : nm+": "+rangeLbl({min:+x.min||0, max:x.max==null?9999:+x.max}); }).join(" · ")};
+  if (secs.length) return {secs:true, text:secs.map(x=>{ const nm = x.name.trim(), lim = [x.min, x.max].filter(n=>n!=null && +n>0 && +n<9999); return lim.length && lim.every(n=>nm.includes(String(n))) ? nm : nm+": "+rangeLbl({min:+x.min||0, max:x.max==null?9999:+x.max}); }).join(" · ")};
   if (e.open) return {text:"Open to all ratings"};
   return {text:"", none:true};
 }
@@ -7380,7 +7380,7 @@ function tourRow(e, s, opts){
   return '<li style="align-items:flex-start"><div class="main"><div class="title">'+(e.url?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.name)+' <span aria-hidden="true">↗</span></a>':esc(e.name))+
       (e.src==="own"?' <span class="tag">'+(STUDENT()?'Added by '+esc(coachNm()):'Yours')+'</span>':'')+(rec?' <span class="tag ok">Recommended</span>':'')+(e.hide?' <span class="tag">Hidden</span>':'')+'</div>'+
     '<div class="small muted">'+[esc(tourWhen(e)), e.time?'<span dir="ltr">'+esc(e.time)+'</span>':'', e.club?'<span>'+esc(e.club)+'</span>':'', TOUR_KINDS[e.kind]?'<span>'+esc(TOUR_KINDS[e.kind])+'</span>':''].filter(Boolean).join(" · ")+'</div>'+
-    ((e.sections||[]).length>1?'<div class="small muted"><span>Sections:</span> <bdi>'+e.sections.map(x=>esc(x.name.trim())).join(", ")+'</bdi></div>':'')+
+    ((e.sections||[]).length>1 && !(L.secs && !e.sections.some(x=>x.min==null && x.max==null))?'<div class="small muted"><span>Sections:</span> <bdi>'+e.sections.map(x=>esc(x.name.trim())).join(", ")+'</bdi></div>':'')+
     '<div class="small" style="margin-top:2px">'+(L.none ? '<span class="muted">Rating limits not listed — see the link</span>' : '<span class="tag'+(L.mine?' ok':'')+'">'+esc(L.text)+'</span>')+(e.age?' <span class="tag">'+esc("Up to age "+e.age)+'</span>':'')+(e.women?' <span class="tag">Women</span>':'')+
       (s && fit===true ? ' <span class="tag ok">Fits '+(STUDENT() && !PARENT()?'your':esc(firstName(s))+'’s')+' rating</span>' : s && fit===false ? ' <span class="tag warn">Not '+(STUDENT() && !PARENT()?'your':esc(firstName(s))+'’s')+' rating</span>' : '')+'</div>'+
     (e.note?'<div class="small" style="margin-top:2px"><span class="muted">'+(STUDENT()?'Note from '+esc(coachNm())+':':'Your note:')+'</span> '+esc(e.note)+'</div>':'')+
