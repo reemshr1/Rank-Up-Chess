@@ -16,6 +16,8 @@ const { URL, t, addDays, weekday, stu, les, check, out, start, fillForm } = requ
     'data/users/coach/st-b': stu('st-b', 'Yoni Levi', { fullHe: 'יוני לוי' }), 'data/users/coach/st-c': stu('st-c', 'Dana Bar'),
     'data/users/coach/as-1': { id: 'as-1', studentId: 'st-a', title: 'Lucena', type: 'Endgames', status: 'Assigned', due: addDays(t, 1), assigned: t, games: [] } } });
   const c = await T.open('coach', '#/schedule'); await c.waitForTimeout(3000);
+  // in 2 days can be next week (by the day of the week): show the week with the lesson
+  if (!(await c.locator('[data-a=open][data-id="st-a|l1"]').count())) { await c.click('[data-a=wk][data-id="1"]'); await c.waitForTimeout(500); }
   let v = await T.text(c);
   check(v.includes('Maya') && v.includes('Haifa Open') && v.includes('Lucena'), 'the week: a lesson, a tournament and a due date');
   check(/Past sessions still marked as planned/.test(v) || v.includes('Pins'), 'the past lesson still planned is listed to mark done');

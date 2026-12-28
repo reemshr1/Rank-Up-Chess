@@ -14,9 +14,9 @@ const club = { id: 'cl1', name: 'Diamond Class', nameHe: 'כיתת יהלום', 
     'portal/u-a': { code: 'A1', linked: true, role: 'student', coach: 'coach', linkedAt: t } } });
   const c = await T.open('coach', '#/club'); await c.waitForTimeout(3500);
   const clubNow = async () => (((await T.doc(c, 'data/users/coach/settings')).club || []).find(x => x.id === 'cl1')) || {};
-  // the club classes on the schedule this week and next: "date from" for each
+  // the club classes on the schedule this week and the next two (D+7 can be two weeks ahead, by the day of the week): "date from" for each
   const sched = async () => { const got = [];
-    for (const w of [0, 1]) { await c.goto(URL + '#/schedule'); await c.waitForTimeout(600); await c.click('[data-a=wk][data-id="0"]'); await c.waitForTimeout(300); if (w) { await c.click('[data-a=wk][data-id="1"]'); await c.waitForTimeout(500); }
+    for (const w of [0, 1, 2]) { await c.goto(URL + '#/schedule'); await c.waitForTimeout(600); await c.click('[data-a=wk][data-id="0"]'); await c.waitForTimeout(300); for (let k = 0; k < w; k++) { await c.click('[data-a=wk][data-id="1"]'); await c.waitForTimeout(500); }
       got.push(...await c.$$eval('[data-a=club]', bs => bs.map(b => b.dataset.id.split('|')[1] + ' ' + (b.textContent.match(/\d\d:\d\d/) || [''])[0]))); }
     await c.goto(URL + '#/club'); await c.waitForTimeout(600); return [...new Set(got)]; };
   const on = async (pg, d) => (await sched()).filter(x => x.startsWith(d + ' ')).map(x => 'cl1 ' + x.split(' ')[1]);

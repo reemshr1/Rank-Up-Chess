@@ -171,7 +171,7 @@ Six tabs:
   a bar showing which page ranges were read, the percentage, and when it was
   last read.
 
-**Games** (four sub-tabs)
+**Games** (five sub-tabs)
 - **Tournaments:** upcoming and past tournaments, rounds and dates, the
   expected score and the actual score (worked out from the games once the
   tournament is over, or once every round has a game), rating change ("Add to
@@ -274,6 +274,21 @@ and Assignments; coach only).
   show by full name.
 - Attendance is kept in the coach's settings (`club[].att`, date → who came)
   and is never sent to students or parents.
+
+### Tournaments
+Tournaments coming up in the next 3 months, by month: the Israel Chess Federation's calendar (chess.org.il, read
+every night) and the coach's own. Each shows its dates (a weekly event is one entry with all its dates), start time,
+club, time control, sections, its rating limits and which students fit them. The limits are read from the
+tournament's name, its sections and its announcement, so they are a best guess: when nothing is found it says
+"Rating limits not listed — see the link". The name opens the federation's page.
+- **Limits & note:** the coach sets the lowest and highest rating (these replace what was read) and a note for students.
+- **Recommend…:** to club groups and students (✓ marks those it fits). On a student's Games → Find tournaments the
+  coach can also recommend one to that student.
+- **Hide:** students don't see it; **Show hidden** lists them again.
+- **Add tournament:** the coach's own (name, dates, place, time control, limits, link, note).
+- Search by name or club, and filter by time control.
+- Kept in the coach's settings (`tours`: `own`, `adj` for limits, notes and hidden, `rec` for recommendations);
+  each student gets their coach's own tournaments, the limits and notes, and the ones recommended to them.
 
 ### Assignments
 
@@ -569,6 +584,11 @@ marks it done.
 
 ### Games
 - **Tournaments:** add tournaments, rounds, results.
+- **Find tournaments:** what the coach recommended first, then the tournaments that fit their rating (the Israeli
+  rating when they have one, otherwise their main rating), then the ones whose limits aren't listed; the rest under
+  "Show the ones for other ratings". **Add to my tournaments** opens the tournament form filled in (name, club,
+  dates — a weekly event's dates as its rounds — rounds and time control). A parent sees the list without Add;
+  a player without a coach sees the federation's calendar by their own rating.
 - **My games:** add games or import PGN, mark analysis progress.
 - **Model games** and **Openings** (the opening lines, shown first, and how
   they score in the student's games; pressing an opening opens its games).

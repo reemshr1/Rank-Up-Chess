@@ -14,6 +14,7 @@
 //   fleads             details left on the website       fbackups    the admin's nightly copies {day: data}
 //   fbackups:<uid>     another account's nightly copies  fstore:books/<path>  a book file {owner, size}
 //   ffn:<name>         what the server function <name> answers (JSON); every call is kept in window.__fn
+//   ficf               the tournament calendar {list, updated_at} (public.icf_calendar; missing: not set up)
 const FAKE_SUPA = uid => `(() => {
   window.__supaFake = true; window.__denied = []; window.__fn = [];
   let UID = (sessionStorage.getItem('fout') ? null : ${JSON.stringify(uid)}) || sessionStorage.getItem('fsess') || null;
@@ -103,6 +104,8 @@ const FAKE_SUPA = uid => `(() => {
       if (table === 'backups') { if (localStorage.getItem('fbackups') == null) return { data: null, error: { code: '42P01', message: 'relation "public.backups" does not exist' } };
         const o = isAdmin() ? J('fbackups', {}) : J('fbackups:' + UID, {});
         return one(Object.keys(o).filter(d => f.day == null || d === f.day).sort().reverse().map(d => ({ day: d, data: o[d] }))); }
+      if (table === 'icf_calendar') { const c = J('ficf', null); if (c == null) return { data: null, error: { code: '42P01', message: 'relation "public.icf_calendar" does not exist' } };
+        return one(UID ? [{ list: c.list || [], updated_at: c.updated_at || null }] : []); }
       if (table !== 'docs') return one([]);
       if (op === 'upsert' || op === 'insert') { const { col, id } = payload, before = get(col, id);
         const data = col === 'portal' ? portalTrigger(id, payload.data) : payload.data;

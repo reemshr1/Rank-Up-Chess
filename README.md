@@ -36,6 +36,11 @@ The whole app lives in `index.html` and runs in two places:
   Lichess username, even when nobody opens the app; each morning it also adds their Lichess and Chess.com ratings and how their online games of the last 3 months went by hour of the day. To set it up: in Supabase → Edge Functions, create a function
   named `lichess`, paste in `index.ts`, Deploy, and switch **Verify JWT** off (the call carries a secret instead);
   then run `supabase/lichess-sync.sql` once in the SQL Editor (it makes the secret and the hourly job, at :35).
+- `supabase/functions/tournaments` — every night, reads the Israel Chess Federation's tournament calendar for the
+  next 3 months (chess.org.il) into the `icf_calendar` table, for the Tournaments page and Find tournaments. To set it
+  up (after the `lichess` function, whose secret it uses): create a function named `tournaments`, paste in
+  `index.ts`, Deploy, switch **Verify JWT** off; then run `supabase/tournaments.sql` once in the SQL Editor (the
+  table, and the nightly job at 01:20 UTC; it reads the calendar once right away).
 - `welcome/` — the public page about Rank Up (`index.html`, `privacy.html` and the pictures), at
   `…/Rank-Up-Chess/welcome/`. Its "leave your details" form saves to the `leads` table
   (set up by `supabase/schema.sql`); the admin sees the list in Settings → Coaches.
