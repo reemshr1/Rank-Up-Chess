@@ -29,4 +29,6 @@ end $$;
 revoke execute on function public.tournaments_sync() from public, anon, authenticated;
 
 select cron.schedule('rank-up-tournaments', '20 1 * * *', 'select public.tournaments_sync()'); -- 01:20 UTC = 03:20/04:20 Israel time (running it again keeps one job)
+notify pgrst, 'reload schema'; -- so the function finds the new table right away
+select pg_sleep(3);
 select public.tournaments_sync(); -- and once now, so the list is there today
